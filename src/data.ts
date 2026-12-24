@@ -4,7 +4,13 @@ export const master = {
   brand: 'Milena Brow',
   name: 'Милена',
   role: 'Мастер оформления бровей',
-  hours: 'Ежедневно, 10:00–20:00',
+  city: 'Набережные Челны',
+  phone: '+7 960 087-04-94',
+  phoneHref: 'tel:+79600870494',
+  whatsapp: 'https://wa.me/79600870494',
+  hours: 'Ежедневно, 10:00–21:00',
+  openHour: 10,
+  closeHour: 21,
 }
 
 export const services: Service[] = [

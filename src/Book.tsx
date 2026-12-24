@@ -85,7 +85,7 @@ export default function Book({ bookings, presetService, onChange }: Props) {
           <p className="eyebrow">Запись создана</p>
           <h1>Жду вас {formatDay(done.date)}</h1>
           <p>
-            {booked.name}, {done.time}. {master.brand}, мастер {master.name}.
+            {booked.name}, {done.time}. {master.city}, мастер {master.name}.
           </p>
           <div className="hero-actions">
             <button

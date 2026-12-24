@@ -22,7 +22,7 @@ export default function Home() {
       <main id="top">
         <section className="hero">
           <div className="hero-copy">
-            <p className="eyebrow">Личный мастер · {master.brand}</p>
+            <p className="eyebrow">Личный мастер · {master.city}</p>
             <h1>
               Оформление бровей,
               <em> которое держит форму</em>
@@ -35,8 +35,8 @@ export default function Home() {
               <a className="btn" href="#book?service=shape">
                 Записаться на оформление
               </a>
-              <a className="text-link" href="#service">
-                Смотреть услугу
+              <a className="text-link" href={master.whatsapp} target="_blank" rel="noreferrer">
+                Написать в WhatsApp
               </a>
             </div>
             <dl className="hero-meta">
@@ -158,9 +158,13 @@ export default function Home() {
             <p>{master.role}</p>
           </div>
           <div className="contact-list">
+            <a href={master.phoneHref}>{master.phone}</a>
+            <a href={master.whatsapp} target="_blank" rel="noreferrer">
+              WhatsApp
+            </a>
             <a href="#book?service=shape">Онлайн-запись</a>
+            <span>{master.city}</span>
             <span>{master.hours}</span>
-            <span>Личный приём у мастера Милены</span>
           </div>
         </section>
       </main>

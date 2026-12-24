@@ -1,4 +1,4 @@
-import { serviceById } from './data'
+import { master, serviceById } from './data'
 import type { Booking, Client } from './types'
 
 const KEY = 'milena-brow-bookings'
@@ -30,83 +30,14 @@ export function formatDay(value: string) {
   })
 }
 
-function seedBookings(): Booking[] {
-  const today = new Date()
-  const tomorrow = addDays(today, 1)
-  const yesterday = addDays(today, -1)
-  const lastWeek = addDays(today, -8)
-
-  return [
-    {
-      id: 'seed-1',
-      serviceId: 'shape',
-      date: toISODate(today),
-      time: '11:00',
-      name: 'Разиля',
-      phone: '+7 900 111-22-33',
-      comment: '',
-      status: 'new',
-      createdAt: new Date().toISOString(),
-    },
-    {
-      id: 'seed-2',
-      serviceId: 'shape-tint',
-      date: toISODate(today),
-      time: '14:00',
-      name: 'Татьяна',
-      phone: '+7 900 222-33-44',
-      comment: 'Нужна более мягкая форма',
-      status: 'new',
-      createdAt: new Date().toISOString(),
-    },
-    {
-      id: 'seed-3',
-      serviceId: 'shape',
-      date: toISODate(tomorrow),
-      time: '12:30',
-      name: 'Алия',
-      phone: '+7 900 333-44-55',
-      comment: '',
-      status: 'new',
-      createdAt: new Date().toISOString(),
-    },
-    {
-      id: 'seed-4',
-      serviceId: 'shape',
-      date: toISODate(yesterday),
-      time: '16:00',
-      name: 'Разиля',
-      phone: '+7 900 111-22-33',
-      comment: '',
-      status: 'done',
-      createdAt: new Date().toISOString(),
-    },
-    {
-      id: 'seed-5',
-      serviceId: 'shape-tint',
-      date: toISODate(lastWeek),
-      time: '13:00',
-      name: 'Татьяна',
-      phone: '+7 900 222-33-44',
-      comment: '',
-      status: 'done',
-      createdAt: new Date().toISOString(),
-    },
-  ]
-}
-
 export function loadBookings(): Booking[] {
   const raw = localStorage.getItem(KEY)
-  if (!raw) {
-    const seeded = seedBookings()
-    localStorage.setItem(KEY, JSON.stringify(seeded))
-    return seeded
-  }
+  if (!raw) return []
 
   try {
     return JSON.parse(raw) as Booking[]
   } catch {
-    return seedBookings()
+    return []
   }
 }
 
@@ -161,8 +92,8 @@ function occupies(booking: Booking) {
 }
 
 export function slotsForDate(date: string, duration: number, bookings: Booking[]) {
-  const start = 10 * 60
-  const end = 20 * 60
+  const start = master.openHour * 60
+  const end = master.closeHour * 60
   const busy = bookings.filter((booking) => booking.date === date && booking.status !== 'cancelled')
   const slots: string[] = []
   const now = new Date()
